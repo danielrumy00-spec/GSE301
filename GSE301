@@ -1,0 +1,372 @@
+import random
+
+#  Data Collection and Storage
+
+# Variable Declaration
+student_name: str = "Rasheed Fatia"
+matric_number: str = "22/30GP001"
+age: int = 20
+cgpa: float = 4.81
+is_active: bool = True
+courses_registered: list[str] = ["ELE567", "Data Science", "Statistics"]
+grades: dict[str, str] = {"ELE567": "A", "Data Science": "A", "Statistics": "A"}
+
+# Data Structures
+student_names: list[str] = [
+    "Rasheed Fatia", "Yusuf Adeoye", "Moses Oyedele", 
+    "Timi Abidoye", "Nimah Nina", "Ibrahim Musa"
+]
+
+student_profiles: list[dict] = [
+    {
+        "name": "Rasheed Fatia", "matric_number": "22/30GP001","age": 20,
+        "cgpa": 4.81, "is_active": True, "courses_registered": ["ELE567", "Data Science", "Statistics", "Python"],
+        "grades": {"ELE567": "A", "Data Science": "A", "Statistics": "A", "Python": "A"}
+    },
+    {
+        "name": "Yusuf Adeoye", "matric_number": "22/30GP002", "age": 22, 
+        "cgpa": 3.45, "is_active": True, "courses_registered": ["Python", "Algorithms"],
+        "grades": {"Python": "B", "Algorithms": "C"}
+    },
+    {
+        "name": "Moses Oyedele", "matric_number": "22/30GP003", "age": 19, 
+        "cgpa": 2.20, "is_active": False, "courses_registered": ["Networking", "Statistics"],
+        "grades": {"Networking": "D", "Statistics": "E"}
+    },
+    {
+        "name": "Timi Abidoye", "matric_number": "22/30GP004", "age": 21, 
+        "cgpa": 4.10, "is_active": True, "courses_registered": ["Data Science", "Algorithms", "Python"],
+        "grades": {"Data Science": "A", "Algorithms": "A", "Python": "B"}
+    },
+    {
+        "name": "Nimah Nina", "matric_number": "22/30GP005", "age": 20, 
+        "cgpa": 3.01, "is_active": True, "courses_registered": ["Python", "Statistics"],
+        "grades": {"Python": "B", "Statistics": "C"}
+    },
+    {
+        "name": "Ibrahim Musa", "matric_number": "22/30GP006", "age": 20, 
+        "cgpa": 3.90, "is_active": True, "courses_registered": ["Python", "Algorithms", "Networking"],
+        "grades": {"Python": "A", "Algorithms": "B", "Networking": "B"}
+    }
+]
+
+unique_courses: set[str] = {
+    "Python", "Data Science", "Statistics", 
+    "Algorithms", "Networking", "ELE567"
+}
+
+department_info: tuple[str, str, int] = ("Biomedical Engineering department", " Faculty of Engineering and Technology", 2025)
+
+
+# Data Processing and Logic
+
+# Grading Function (IF/ELIF/ELSE and MATCH CASE)
+def get_grade_and_feedback(score: int) -> tuple[str, str]:
+    if 70 <= score <= 100:
+        grade = "A"
+    elif 60 <= score < 70:
+        grade = "B"
+    elif 50 <= score < 60:
+        grade = "C"
+    elif 45 <= score < 50:
+        grade = "D"
+    elif 40 <= score < 45:
+        grade = "E"
+    else:
+        grade = "F"
+
+    match grade:
+        case "A":
+            feedback = "Excellent! Outstanding performance."
+        case "B":
+            feedback = "Very Good. Solid grasp of the material."
+        case "C":
+            feedback = "Good. Satisfactory performance."
+        case "D" | "E":
+            feedback = "Pass. Improvement is required."
+        case "F":
+            feedback = "Fail. Serious attention needed."
+        case _:
+            feedback = "Invalid grade."
+            
+    return grade, feedback
+
+# Type Conversion and Validation
+
+def get_validated_user_input():
+    while True:
+        age_str = input("Enter age: ")
+        try:
+            user_age = int(age_str)
+            if not (16 <= user_age <= 40):
+                print("Validation Error: Age must be between 16 and 40.")
+                continue
+            break
+        except ValueError:
+            print(f"Input Error: Age '{age_str}' is not a valid integer. Please try again.")
+
+    while True:
+        cgpa_str = input("Enter CGPA: ")
+        try:
+            user_cgpa = float(cgpa_str)
+            if not (0.0 <= user_cgpa <= 5.0):
+                print("Validation Error: CGPA must be between 0.0 and 5.0.")
+                continue
+            break
+        except ValueError:
+            print(f"Input Error: CGPA '{cgpa_str}' is not a valid floating point number. Please try again.")
+            
+    return user_age, user_cgpa
+
+
+# Analysis and Reporting
+
+# List Operations and Slicing
+assignment_scores: list[int] = [78, 92, 65, 88, 54, 99, 72, 81, 60, 95]
+def demonstrate_list_slicing(scores: list[int]):
+    print("\n--- List Slicing Demonstration ---")
+    print(f"Original Scores: {scores}")
+
+    sorted_scores = sorted(scores, reverse=True)
+    top_3_scores = sorted_scores[:3] # Top 3
+    print(f"Top 3 Scores: {top_3_scores}")
+
+    last_5_scores = scores[-5:] # Last 5
+    print(f"Last 5 Scores (negative index): {last_5_scores}")
+
+    every_other_score = scores[::2] # Every other
+    print(f"Every Other Score (step slicing): {every_other_score}")
+    print("----------------------------------")
+
+# Set Operations
+def demonstrate_set_operations():
+    set_pass = {"Rasheed Fatia", "Yusuf Adeoye", "Timi Abidoye", "Nimah Nina", "Ibrahim Musa"} 
+    set_merit = {"Rasheed Fatia", "Timi Abidoye"} 
+
+    print("\n--- Set Operations Demonstration ---")
+    print(f"Passed Python: {set_pass}")
+    print(f"Merit Students: {set_merit}")
+    
+    passed_and_merit = set_pass.intersection(set_merit)
+    print(f"Intersection (Passed AND Merit): {passed_and_merit}")
+
+    all_students_involved = set_pass.union(set_merit)
+    print(f"Union (All distinct students): {all_students_involved}")
+
+    passed_only = set_pass.difference(set_merit)
+    print(f"Difference (Passed ONLY, no Merit): {passed_only}")
+    print("------------------------------------")
+
+
+# Interactive Menu System
+
+# Eligibility Checker (Logical Operators)
+def check_graduation_eligibility(student_profile: dict) -> tuple[bool, str]:
+    outstanding_courses_count = sum(1 for grade in student_profile['grades'].values() if grade in ('E', 'F'))
+    
+    is_eligible: bool = (
+        student_profile["cgpa"] >= 2.5
+        and outstanding_courses_count == 0
+        and student_profile["is_active"]
+    )
+    
+    message = (
+        f"Matric Number: {student_profile['matric_number']}\n"
+        f"CGPA: {student_profile['cgpa']}\n"
+        f"Outstanding Courses: {outstanding_courses_count}\n"
+        f"Active Status: {student_profile['is_active']}\n"
+        f"Eligibility Result:\n"
+    )
+    
+    if is_eligible:
+        message += f"{student_profile['name']} is eligible for graduation."
+    else:
+        reason = []
+        if student_profile["cgpa"] < 2.5:
+            reason.append("CGPA is below the required 2.5.")
+        if outstanding_courses_count > 0:
+            reason.append(f"Has {outstanding_courses_count} outstanding course(s).")
+        if not student_profile["is_active"]:
+            reason.append("Student is currently inactive.")
+
+        message += f"{student_profile['name']} is NOT eligible for graduation. Reason(s): {', '.join(reason)}."
+        
+    return is_eligible, message
+
+# Menu Functions
+def view_all_students():
+    print("List of Students:")
+    for i, name in enumerate(student_names[:5]):
+        print(f"{i+1}. {name}")
+    print("5 student profiles loaded successfully.")
+
+def add_new_student():
+    print("Add New Student")
+    new_name = input("Enter name: ")
+    new_matric = input("Enter matric number: ")
+    new_age, new_cgpa = get_validated_user_input()
+    
+    active_str = input("Is the student active (yes/no): ").lower()
+    new_is_active = (active_str == 'yes')
+    
+    courses_str = input("Enter courses (comma separated): ")
+    new_courses = [c.strip() for c in courses_str.split(',')]
+    
+    new_grades = {course: random.choice(['A', 'B', 'C', 'D']) for course in new_courses}
+
+    new_profile = {
+        "name": new_name, "matric_number": new_matric, "age": new_age, 
+        "cgpa": new_cgpa, "is_active": new_is_active, 
+        "courses_registered": new_courses, "grades": new_grades
+    }
+    
+    student_profiles.append(new_profile)
+    student_names.append(new_name)
+    print("Student record added successfully.")
+
+def check_eligibility_handler():
+    student_name_to_check = input("Enter student name: ")
+    profile = next((p for p in student_profiles if p["name"].lower() == student_name_to_check.lower()), None)
+    
+    if profile:
+        print("Checking eligibility...")
+        _, message = check_graduation_eligibility(profile)
+        print(message)
+    else:
+        print(f"Error: Student '{student_name_to_check}' not found.")
+
+def find_top_performer():
+    if not student_profiles:
+        print("No student records available.")
+        return
+        
+    top_student = max(student_profiles, key=lambda p: p['cgpa'])
+    
+    print("Top Performer:")
+    print(f"Name: {top_student['name']}")
+    print(f"Matric: {top_student['matric_number']}")
+    print(f"CGPA: {top_student['cgpa']}")
+    print(f"Courses: {top_student['courses_registered']}")
+
+
+def main_menu():
+    print("=" * 44)
+    print(" " * 4 + "Student Academic Performance System" + " " * 4)
+    print("=" * 44)
+    print("Loading student records...")
+    print(f"{len(student_profiles)-1} student profiles loaded successfully.")
+    print(f"Department Info: {department_info[0]} ({department_info[2]})")
+    print("-" * 44)
+
+    running = True
+    while running:
+        print("\nMenu Options")
+        print("1. View all students")
+        print("2. Add new student")
+        print("3. Check eligibility for graduation")
+        print("4. Find top performer")
+        print("5. Run Analysis/Demonstrations (Part 3 & 5)")
+        print("6. Exit")
+        print("-" * 44)
+        
+        choice = input("Enter your choice: ")
+        print("-" * 44)
+        
+        match choice:
+            case '1':
+                view_all_students()
+            case '2':
+                add_new_student()
+            case '3':
+                check_eligibility_handler()
+            case '4':
+                find_top_performer()
+            case '5':
+                run_all_demonstrations()
+            case '6':
+                running = False
+                print("Exiting the system...")
+                print("Goodbye!")
+            case _:
+                print("Invalid choice. Please select a valid menu option (1-6).")
+
+
+# Advanced Challenges
+
+# Nested Data Processing
+def calculate_nested_data_stats():
+    grade_to_score = {'A': 90, 'B': 80, 'C': 70, 'D': 60, 'E': 50, 'F': 40}
+    
+    print("\n--- Nested Data Processing (Part 5.1) ---")
+    
+    high_performers_all_courses = []
+
+    for student in student_profiles:
+        name = student['name']
+        scores = [grade_to_score.get(grade, 0) for grade in student['grades'].values()]
+        
+        if not scores:
+            print(f"{name}: No courses/scores found.")
+            continue
+            
+        average_score = sum(scores) / len(scores)
+        print(f"Average score for {name}: {average_score:.2f}")
+
+        scored_above_70_everywhere = all(score > 70 for score in scores)
+        
+        if scored_above_70_everywhere:
+            high_performers_all_courses.append(name)
+
+    print("\nStudents who scored >70 in ALL registered courses (A or B equivalent):")
+    if high_performers_all_courses:
+        for performer in high_performers_all_courses:
+            print(f"- {performer}")
+    else:
+        print("None found.")
+    print("---------------------------------------")
+
+
+# Pattern Matching with MATCH CASE
+def identify_data_type(data):
+    match data:
+        case int(i):
+            summary = f"Data Type: Integer. Value: {i}. It is an {'even' if i % 2 == 0 else 'odd'} number."
+        case float(f):
+            summary = f"Data Type: Float. Value: {f:.2f}. Precision is high."
+        case list(l):
+            summary = f"Data Type: List. Length: {len(l)}. First element: {l[0] if l else 'N/A'}."
+        case dict(d):
+            summary = f"Data Type: Dictionary. Keys: {list(d.keys())}. Number of pairs: {len(d)}."
+        case str(s):
+            summary = f"Data Type: String. Length: {len(s)}. Starts with: '{s[0] if s else 'N/A'}'."
+        case _:
+            summary = f"Data Type: Other. Type: {type(data)}. Cannot provide a specific summary."
+    return summary
+
+def run_pattern_matching_demo():
+    print("\n--- Pattern Matching (MATCH CASE) Demonstration (Part 5.2) ---")
+    
+    test_cases = [
+        105,
+        3.14159,
+        ["apple", "banana", "cherry"],
+        {"name": "Alice", "id": 101},
+        "Hello World",
+        (1, 2, 3)
+    ]
+    
+    for case in test_cases:
+        result = identify_data_type(case)
+        print(f"Input: {case!r} -> {result}")
+    print("----------------------------------------------------------")
+
+
+def run_all_demonstrations():
+    demonstrate_list_slicing(assignment_scores)
+    demonstrate_set_operations()
+    calculate_nested_data_stats()
+    run_pattern_matching_demo()
+
+
+if __name__ == "__main__":
+    main_menu()
